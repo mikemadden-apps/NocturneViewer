@@ -23,7 +23,7 @@ jobs:
             [ -z "${!s}" ] && missing="$missing $s"
           done
           if [ -n "$missing" ]; then
-            echo "::error::Missing secrets:$missing. Add them under Settings → Secrets and variables → Actions (repository or organization)."
+            echo "::error::Missing secrets:$missing. Add them under Settings → Secrets and variables → Actions (organization secrets don't reach private repositories on GitHub Free)."
             exit 1
           fi
 

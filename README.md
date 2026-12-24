@@ -25,9 +25,11 @@ This uses the same signing setup as your Trio Browser Build: the six secrets
 `TEAMID`, `GH_PAT`, `FASTLANE_KEY_ID`, `FASTLANE_ISSUER_ID`, `FASTLANE_KEY`,
 `MATCH_PASSWORD`, and your existing `Match-Secrets` repository.
 
-1. **Secrets.** If those secrets are set on your GitHub organization, this repo
-   already has them. If they're only on your Trio repo, add the same six here
-   under **Settings → Secrets and variables → Actions**.
+1. **Secrets.** Add the same six here under **Settings → Secrets and variables →
+   Actions**, as repository secrets. Secrets set on your GitHub organization
+   don't reach a private repo like this one on GitHub's free plan, and secrets
+   on your Trio repo aren't shared. Use the same `MATCH_PASSWORD` as Trio, and
+   paste the whole `.p8` file, `BEGIN` and `END` lines included, as `FASTLANE_KEY`.
 2. **Actions → 1. Add identifier → Run workflow.** Registers the bundle ID
    `com.<TEAMID>.nocturneviewer` and makes its App Store profile.
 3. **App Store Connect → Apps → + → New App.** Platform iOS, any name (for
